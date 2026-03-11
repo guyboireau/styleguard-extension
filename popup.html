@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>StyleGuard</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-row">
+        <h1>✍️ StyleGuard</h1>
+        <label class="toggle">
+          <input type="checkbox" id="toggleEnabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="subtitle">Real-time writing consistency</p>
+    </header>
+
+    <div class="section">
+      <h2>Analysis Mode</h2>
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="auto">🔄 Auto</button>
+        <button class="mode-btn" data-mode="selection">✂️ Selection</button>
+        <button class="mode-btn" data-mode="page">📄 Full Page</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Active Rules</h2>
+      <div class="rules-list">
+        <label class="rule-item">
+          <input type="checkbox" data-rule="tense" checked>
+          <span class="rule-icon">⏰</span>
+          <span>Tense consistency</span>
+        </label>
+        <label class="rule-item">
+          <input type="checkbox" data-rule="tone" checked>
+          <span class="rule-icon">🎭</span>
+          <span>Tone & formality</span>
+        </label>
+        <label class="rule-item">
+          <input type="checkbox" data-rule="terminology" checked>
+          <span class="rule-icon">📖</span>
+          <span>Terminology consistency</span>
+        </label>
+        <label class="rule-item">
+          <input type="checkbox" data-rule="punctuation" checked>
+          <span class="rule-icon">❗</span>
+          <span>Punctuation style</span>
+        </label>
+        <label class="rule-item">
+          <input type="checkbox" data-rule="capitalization" checked>
+          <span class="rule-icon">🔠</span>
+          <span>Capitalization patterns</span>
+        </label>
+        <label class="rule-item">
+          <input type="checkbox" data-rule="repetition" checked>
+          <span class="rule-icon">🔁</span>
+          <span>Word repetition</span>
+        </label>
+        <label class="rule-item premium" data-premium="true">
+          <input type="checkbox" data-rule="passive" disabled>
+          <span class="rule-icon">🚫</span>
+          <span>Passive voice detection <span class="pro-badge">PRO</span></span>
+        </label>
+        <label class="rule-item premium" data-premium="true">
+          <input type="checkbox" data-rule="jargon" disabled>
+          <span class="rule-icon">🧪</span>
+          <span>Jargon & complexity <span class="pro-badge">PRO</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Custom Terminology</h2>
+      <p class="hint">Define preferred terms (one per line: wrong → right)</p>
+      <textarea id="customTerms" placeholder="e-mail → email&#10;web site → website&#10;login → log in"></textarea>
+      <button id="btnSaveTerms" class="btn-primary">Save Rules</button>
+    </div>
+
+    <div class="section stats-section" id="statsSection">
+      <h2>Last Analysis</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="issueCount">—</span>
+          <span class="stat-label">Issues</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="wordCount">—</span>
+          <span class="stat-label">Words</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="scoreValue">—</span>
+          <span class="stat-label">Score</span>
+        </div>
+      </div>
+    </div>
+
+    <button id="btnAnalyze" class="btn-accent">▶ Analyze Current Page</button>
+
+    <div id="premiumBanner" class="premium-banner hidden">
+      <p>⚡ <strong>StyleGuard Pro</strong> — Passive voice, jargon detection, custom style guides, export reports</p>
+      <button id="btnUpgrade">Upgrade — €7/mo</button>
+    </div>
+
+    <footer>
+      <button id="btnExport" class="btn-link" disabled>Export Report (Pro)</button>
+    </footer>
+  </div>
+  <script src="ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
